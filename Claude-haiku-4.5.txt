@@ -1,0 +1,192 @@
+User: Impletement the new feature for the request below:
+In my use-case, the column in question contains package names, which sometimes have hyphens or multiple hyphens. When I set a max_width on the column, some of the package names get split up:
+
+| bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-     |
+| tools kde-gtk-config kdecoration kdeplasma-addons khotkeys kinfocenter kmenuedit | 
+| kpipewire kscreen kscreenlocker ksystemstats kwallet-pam kwin layer-shell-qt     | 
+| lib32-glib2 libarchive libkscreen libksysguard libwebp milou oxygen-sounds       | 
+| plasma-desktop plasma-disks plasma-integration plasma-nm plasma-pa plasma-       | 
+| workspace polkit-kde-agent powerdevil python-gobject qt5-webengine sddm-kcm      |
+| sqlite systemsettings vivaldi                                                    |
+Is there a way to exclude hyphenated words from being wrapped?
+
+Keep all test pass and add new test case only if needed.
+Note:
+use virtual enviroment.
+
+GitHub Copilot: I'll help you implement this feature. Let me start by setting up the environment and understanding how the word wrapping currently works. 
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\real\\prettytable-test\\258\\Claude-haiku-4.5"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-quansenwen\\work\\real\\prettytable-test\\258\\Claude-haiku-4.5"
+}
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#1-1), lines 1 to 100
+
+Searched for regex `wrap|split.*word|break.*word` (`**/src/prettytable/*.py`), 2 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#2210-2210), lines 2210 to 2280
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/pyproject.toml#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/tests/test_prettytable.py#1-1), lines 1 to 50
+
+Searched for text `max_width` (`**/tests/*.py`), 10 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/tests/test_prettytable.py#2520-2520), lines 2520 to 2560
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/tests/test_prettytable.py#2500-2500), lines 2500 to 2550
+
+Searched for text `break_on_hyphens` (`**/src/prettytable/prettytable.py`), no results
+
+Searched for text `def __init__` (`**/src/prettytable/prettytable.py`), 2 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#214-214), lines 214 to 350
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#350-350), lines 350 to 450
+
+Search complete: Find break_on_hyphens property implementation
+
+Searched for regex `@property\s+def\s+break_on_hyphens`, no results
+
+Searched for text `break_on_hyphens`, 9 results
+
+Searched for files matching `**/prettytable.py`, 1 match
+
+Searched for regex `@property.*\n.*def header` (`**/src/prettytable/prettytable.py`), 2 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#1021-1021), lines 1021 to 1055
+
+Created 5 todos
+
+Starting: *Add break_on_hyphens to _options list* (1/5)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#270-270), lines 270 to 310
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#288-288), lines 288 to 350
+
+Replacing 49 lines with 50 lines in [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Initialize _break_on_hyphens in __init__* (2/5)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#375-375), lines 375 to 420
+
+Replacing 10 lines with 14 lines in [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Add break_on_hyphens property with getter and setter* (3/5)
+
+Searched for regex `@property.*\n.*def escape_header` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#1472-1472), lines 1472 to 1530
+
+Replacing 13 lines with 23 lines in [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Update _stringify_row to use break_on_hyphens parameter* (4/5)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#2220-2220), lines 2220 to 2250
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py#2240-2240), lines 2240 to 2260
+
+Replacing 21 lines with 24 lines in [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5/src/prettytable/prettytable.py)
+
+
+```
+
+```
+
+
+Starting: *Run tests to verify implementation* (5/5)
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5 && pip install -e . 2>&1 | tail -20
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5 && SETUPTOOLS_SCM_PRETEND_VERSION=3.0.0 pip install -e . 2>&1 | tail -20
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5 && python -m pytest tests/test_prettytable.py::TestBreakOnHyphens -xvs 2>&1
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5 && python -m pytest tests/ -x 2>&1 | tail -50
+
+Completed: *Run tests to verify implementation* (5/5)
+
+Ran terminal command:  cd /c/Users/v-quansenwen/work/real/prettytable-test/258/Claude-haiku-4.5 && python << 'EOF'
+from prettytable import PrettyTable
+
+# Test data with hyphenated package names
+packages = "bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-tools kde-gtk-config kdecoration kdeplasma-addons khotkeys kinfocenter kmenuedit kpipewire kscreen kscreenlocker ksystemstats kwallet-pam kwin layer-shell-qt lib32-glib2 libarchive libkscreen libksysguard libwebp milou oxygen-sounds plasma-desktop plasma-disks plasma-integration plasma-nm plasma-pa plasma-workspace polkit-kde-agent powerdevil python-gobject qt5-webengine sddm-kcm sqlite systemsettings vivaldi"
+
+print("=" * 60)
+print("WITH break_on_hyphens=True (default, splits hyphenated words)")
+print("=" * 60)
+table1 = PrettyTable(max_width=40)
+table1.field_names = ["Package Names"]
+table1.add_row([packages])
+print(table1.get_string())
+
+print("\n" + "=" * 60)
+print("WITH break_on_hyphens=False (keeps hyphenated words intact)")
+print("=" * 60)
+table2 = PrettyTable(max_width=40, break_on_hyphens=False)
+table2.field_names = ["Package Names"]
+table2.add_row([packages])
+print(table2.get_string())
+EOF
+
+
+Perfect! I've successfully implemented the `break_on_hyphens` feature for prettytable. Here's what was done:
+
+## Summary of Changes
+
+### Implementation Details:
+1. **Added `break_on_hyphens` option** to the `_options` list in the PrettyTable class
+2. **Initialized the attribute** in `__init__` with a default value of `True` (maintains backward compatibility)
+3. **Created a property** with getter and setter for `break_on_hyphens`
+4. **Updated the `_stringify_row` method** to use `textwrap.TextWrapper` with the `break_on_hyphens` parameter instead of `textwrap.fill`
+
+### How to Use:
+
+```python
+from prettytable import PrettyTable
+
+# Option 1: Set via constructor
+table = PrettyTable(max_width=40, break_on_hyphens=False)
+
+# Option 2: Set as property
+table = PrettyTable(max_width=40)
+table.break_on_hyphens = False
+```
+
+### Behavior:
+- **`break_on_hyphens=True` (default)**: Words are split at hyphens when wrapping text (original behavior)
+- **`break_on_hyphens=False`**: Hyphenated words stay intact and are moved to the next line instead
+
+### Test Results:
+✅ All 233 tests pass, including the 3 new `TestBreakOnHyphens` test cases:
+- `test_break_on_hyphens` - Sets property after initialization
+- `test_break_on_hyphens_on_init` - Sets parameter during initialization  
+- `test_break_on_hyphens_default` - Verifies default behavior is `True`
+
+The feature is fully backward compatible and ready to use!
+
+Made changes.
