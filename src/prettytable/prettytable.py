@@ -146,6 +146,7 @@ class OptionsType(TypedDict):
     none_format: str | dict[str, str | None] | None
     escape_header: bool
     escape_data: bool
+    break_on_hyphens: bool
 
 
 _re = re.compile(r"\033\[[0-9;]*m|\033\(B")
@@ -333,6 +334,7 @@ class PrettyTable:
             "none_format",
             "escape_header",
             "escape_data",
+            "break_on_hyphens",
         ]
 
         self._none_format: dict[str, str | None] = {}
@@ -427,6 +429,13 @@ class PrettyTable:
         self._format = kwargs["format"] or False
         self._xhtml = kwargs["xhtml"] or False
         self._attributes = kwargs["attributes"] or {}
+        # break_on_hyphens controls whether textwrap is allowed to break long
+        # words on hyphens while enforcing column max_widths.  The default is
+        # True for backwards compatibility.
+        if kwargs.get("break_on_hyphens") in (True, False):
+            self._break_on_hyphens = kwargs["break_on_hyphens"]
+        else:
+            self._break_on_hyphens = True
 
     def _column_specific_args(self):
         # Column specific arguments, use property.setters
@@ -864,6 +873,21 @@ class PrettyTable:
 
         max_width - maximum width integer"""
         return self._max_width
+
+    @property
+    def break_on_hyphens(self) -> bool:
+        """When ``max_width`` trimming is active, determines whether
+        long words may be broken at hyphens.
+
+        Defaults to ``True`` for backwards compatibility.  Set to
+        ``False`` to keep hyphenated words together when wrapping.
+        """
+        return self._break_on_hyphens
+
+    @break_on_hyphens.setter
+    def break_on_hyphens(self, val: bool) -> None:
+        self._validate_true_or_false("break_on_hyphens", val)
+        self._break_on_hyphens = val
 
     @max_width.setter
     def max_width(self, val) -> None:
@@ -2236,7 +2260,12 @@ class PrettyTable:
                 ):
                     line = none_val
                 if _str_block_width(line) > width:
-                    line = textwrap.fill(line, width)
+                    # respect user's preference about breaking on hyphens
+                    line = textwrap.fill(
+                        line,
+                        width,
+                        break_on_hyphens=self.break_on_hyphens,
+                    )
                 new_lines.append(line)
             lines = new_lines
             value = "\n".join(lines)

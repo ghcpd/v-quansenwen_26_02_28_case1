@@ -536,6 +536,7 @@ The options are:
 | `max_table_width`            | Number of characters used for the maximum total table width.                                                                                                                                     |
 | `max_width`                  | Number of characters used for maximum width of a column.                                                                                                                                         |
 | `min_width`                  | Number of characters used for minimum width of a column.                                                                                                                                         |
+| `break_on_hyphens`           | Boolean that controls whether long words may be broken on hyphens when adjusting for `max_width`. Defaults to `True`.                                                                                 |
 | `use_header_width`           | A Boolean option (must be `True` or `False`). Controls whether the width of the header is used for computing column width. Default: `True`.                                                      |
 
 You can set the style options to your own settings in two ways:
