@@ -146,6 +146,7 @@ class OptionsType(TypedDict):
     none_format: str | dict[str, str | None] | None
     escape_header: bool
     escape_data: bool
+    break_on_hyphens: bool
 
 
 _re = re.compile(r"\033\[[0-9;]*m|\033\(B")
@@ -206,6 +207,7 @@ class PrettyTable:
     _attributes: dict[str, str]
     _escape_header: bool
     _escape_data: bool
+    _break_on_hyphens: bool
     _style: TableStyle | None
     orgmode: bool
     _widths: list[int]
@@ -333,6 +335,7 @@ class PrettyTable:
             "none_format",
             "escape_header",
             "escape_data",
+            "break_on_hyphens",
         ]
 
         self._none_format: dict[str, str | None] = {}
@@ -391,6 +394,11 @@ class PrettyTable:
             self._escape_header = kwargs["escape_header"]
         else:
             self._escape_header = True
+
+        if kwargs["break_on_hyphens"] in (True, False):
+            self._break_on_hyphens = kwargs["break_on_hyphens"]
+        else:
+            self._break_on_hyphens = True
 
         self._column_specific_args()
 
@@ -559,6 +567,7 @@ class PrettyTable:
             "oldsortslice",
             "escape_header",
             "escape_data",
+            "break_on_hyphens",
         ):
             self._validate_true_or_false(option, val)
         elif option == "header_style":
@@ -1484,6 +1493,17 @@ class PrettyTable:
         self._validate_option("escape_data", val)
         self._escape_data = val
 
+    @property
+    def break_on_hyphens(self) -> bool:
+        """Controls whether hyphens are used as word-break points during text
+        wrapping (True or False)"""
+        return self._break_on_hyphens
+
+    @break_on_hyphens.setter
+    def break_on_hyphens(self, val: bool) -> None:
+        self._validate_option("break_on_hyphens", val)
+        self._break_on_hyphens = val
+
     ##############################
     # OPTION MIXER               #
     ##############################
@@ -2236,7 +2256,14 @@ class PrettyTable:
                 ):
                     line = none_val
                 if _str_block_width(line) > width:
-                    line = textwrap.fill(line, width)
+                    # When break_on_hyphens is False, also avoid breaking long words
+                    # so that hyphenated package names stay intact.
+                    line = textwrap.fill(
+                        line,
+                        width,
+                        break_on_hyphens=self._break_on_hyphens,
+                        break_long_words=self._break_on_hyphens,
+                    )
                 new_lines.append(line)
             lines = new_lines
             value = "\n".join(lines)
