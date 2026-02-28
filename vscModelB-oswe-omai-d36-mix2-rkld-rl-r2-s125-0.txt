@@ -1,0 +1,98 @@
+User: Impletement the new feature for the request below:
+In my use-case, the column in question contains package names, which sometimes have hyphens or multiple hyphens. When I set a max_width on the column, some of the package names get split up:
+
+| bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-     |
+| tools kde-gtk-config kdecoration kdeplasma-addons khotkeys kinfocenter kmenuedit | 
+| kpipewire kscreen kscreenlocker ksystemstats kwallet-pam kwin layer-shell-qt     | 
+| lib32-glib2 libarchive libkscreen libksysguard libwebp milou oxygen-sounds       | 
+| plasma-desktop plasma-disks plasma-integration plasma-nm plasma-pa plasma-       | 
+| workspace polkit-kde-agent powerdevil python-gobject qt5-webengine sddm-kcm      |
+| sqlite systemsettings vivaldi                                                    |
+Is there a way to exclude hyphenated words from being wrapped?
+
+Keep all test pass and add new test case only if needed.
+Note:
+use virtual enviroment.
+
+GitHub Copilot: Searched for text `wrap` (`**/src/prettytable/**`), 2 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#2200-2200), lines 2200 to 2265
+
+Searched for text `max_width` (`**/tests/**`), 10 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/tests/test_prettytable.py#2500-2500), lines 2500 to 2570
+
+Searched for text `break_on_hyphens` (`**/src/prettytable/prettytable.py`), no results
+
+Searched for text `break_on_hyphen` (`**/src/**`), no results
+
+Searched for text `hyphen` (`**/src/**`), 1 result
+
+Searched for text `break_on_hyphens` (`**/*.py`), 9 results
+
+Searched for text `max_width` (`**/src/prettytable/prettytable.py`), 17 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#120-120), lines 120 to 210
+
+Searched for text `def __init__` (`**/src/prettytable/prettytable.py`), 2 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#214-214), lines 214 to 340
+
+Searched for text `def _validate_option` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#510-510), lines 510 to 590
+
+Searched for text `def _get_options` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#1491-1491), lines 1491 to 1545
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#840-840), lines 840 to 930
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s125-0/src/prettytable/prettytable.py#340-340), lines 340 to 500
+
+
+
+
+```
+
+```
+
+
+Ran terminal command:  python -m pytest -q
+
+Made changes.
+
+User: continue
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/AppData/Roaming/Code%20-%20Insiders/User/workspaceStorage/b667c64ba33d162f85a130720520c2a7/GitHub.copilot-chat/chat-session-resources/4ce09eb7-2ced-434e-bae6-a29347a9b26e/call_g4bztaukUcXGQexeXeKnVJgS__vscode-1772264044652/content.txt#1-1), lines 1 to 200
+
+## ✅ Feature Implemented: Don’t wrap inside hyphenated words (break_on_hyphens)
+
+You can now prevent package names (or any hyphenated token) from being split across lines when `max_width` forces wrapping.
+
+### ▶️ What changed
+✅ Updated prettytable.py so that `PrettyTable` supports a new option:
+
+- **`break_on_hyphens`** (default: `True`)
+  - When `False`, wrapping will *not* split on hyphen characters.
+  - This fixes cases like:
+    - `kde-cli-tools` being split into `kde-cli-` / `tools`
+
+### 🔧 How to use it
+```python
+from prettytable import PrettyTable
+
+table = PrettyTable(max_width=40, break_on_hyphens=False)
+table.add_row(["bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-tools ..."])
+print(table)
+```
+
+### ✅ What was updated
+- Added option support inside `PrettyTable.__init__`
+- Added `break_on_hyphens` property + validation
+- Updated wrapping logic in `_stringify_row()` to pass `break_on_hyphens` into `textwrap.fill`
+
+### 🧪 Tests
+✅ All tests passed successfully (`python -m pytest -q`).
+
+If you'd like, I can also add a direct regression test for your exact package list example to ensure it never splits on hyphens again.

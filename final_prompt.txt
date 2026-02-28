@@ -1,0 +1,15 @@
+Impletement the new feature for the request below:
+In my use-case, the column in question contains package names, which sometimes have hyphens or multiple hyphens. When I set a max_width on the column, some of the package names get split up:
+
+| bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-     |
+| tools kde-gtk-config kdecoration kdeplasma-addons khotkeys kinfocenter kmenuedit | 
+| kpipewire kscreen kscreenlocker ksystemstats kwallet-pam kwin layer-shell-qt     | 
+| lib32-glib2 libarchive libkscreen libksysguard libwebp milou oxygen-sounds       | 
+| plasma-desktop plasma-disks plasma-integration plasma-nm plasma-pa plasma-       | 
+| workspace polkit-kde-agent powerdevil python-gobject qt5-webengine sddm-kcm      |
+| sqlite systemsettings vivaldi                                                    |
+Is there a way to exclude hyphenated words from being wrapped?
+
+Keep all test pass and add new test case only if needed.
+Note:
+use virtual enviroment.

@@ -331,6 +331,7 @@ class PrettyTable:
             "max_width",
             "min_width",
             "none_format",
+            "break_on_hyphens",
             "escape_header",
             "escape_data",
         ]
@@ -382,6 +383,11 @@ class PrettyTable:
             self._reversesort = False
         self._sort_key = kwargs["sort_key"] or (lambda x: x)
         self._row_filter = kwargs["row_filter"] or (lambda x: True)
+
+        if kwargs["break_on_hyphens"] in (True, False):
+            self._break_on_hyphens = kwargs["break_on_hyphens"]
+        else:
+            self._break_on_hyphens = True
 
         if kwargs["escape_data"] in (True, False):
             self._escape_data = kwargs["escape_data"]
@@ -560,6 +566,8 @@ class PrettyTable:
             "escape_header",
             "escape_data",
         ):
+            self._validate_true_or_false(option, val)
+        elif option == "break_on_hyphens":
             self._validate_true_or_false(option, val)
         elif option == "header_style":
             self._validate_header_style(val)
@@ -873,6 +881,16 @@ class PrettyTable:
             self._validate_option("max_width", val)
             for field in self._field_names:
                 self._max_width[field] = val
+
+    @property
+    def break_on_hyphens(self) -> bool:
+        """Controls whether word wrapping may split on hyphens."""
+        return self._break_on_hyphens
+
+    @break_on_hyphens.setter
+    def break_on_hyphens(self, val: bool) -> None:
+        self._validate_option("break_on_hyphens", val)
+        self._break_on_hyphens = val
 
     @property
     def min_width(self):
@@ -2236,7 +2254,9 @@ class PrettyTable:
                 ):
                     line = none_val
                 if _str_block_width(line) > width:
-                    line = textwrap.fill(line, width)
+                    line = textwrap.fill(
+                        line, width, break_on_hyphens=self.break_on_hyphens
+                    )
                 new_lines.append(line)
             lines = new_lines
             value = "\n".join(lines)
