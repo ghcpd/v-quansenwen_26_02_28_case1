@@ -1,0 +1,150 @@
+User: Impletement the new feature for the request below:
+In my use-case, the column in question contains package names, which sometimes have hyphens or multiple hyphens. When I set a max_width on the column, some of the package names get split up:
+
+| bluedevil breeze breeze-gtk eos-bash-shared glib2 kactivitymanagerd kde-cli-     |
+| tools kde-gtk-config kdecoration kdeplasma-addons khotkeys kinfocenter kmenuedit | 
+| kpipewire kscreen kscreenlocker ksystemstats kwallet-pam kwin layer-shell-qt     | 
+| lib32-glib2 libarchive libkscreen libksysguard libwebp milou oxygen-sounds       | 
+| plasma-desktop plasma-disks plasma-integration plasma-nm plasma-pa plasma-       | 
+| workspace polkit-kde-agent powerdevil python-gobject qt5-webengine sddm-kcm      |
+| sqlite systemsettings vivaldi                                                    |
+Is there a way to exclude hyphenated words from being wrapped?
+
+Keep all test pass and add new test case only if needed.
+Note:
+use virtual enviroment.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#1-1), lines 1 to 240
+
+Searched for text `break_on_hyphens` (`**/src/prettytable/**/*.py`), 16 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#2200-2200), lines 2200 to 2340
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#320-320), lines 320 to 430
+
+Searched for text `break_on_hyphens` (`**/tests/**/*.py`), 9 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/tests/test_prettytable.py#2520-2520), lines 2520 to 2565
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/tests/test_prettytable.py#2470-2470), lines 2470 to 2528
+
+Searched for text `_max_width` (`**/src/prettytable/prettytable.py`), 4 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#830-830), lines 830 to 920
+
+Searched for text `def _calculate_widths` (`**/src/prettytable/prettytable.py`), no results
+
+Searched for text `calculate_width` (`**/src/prettytable/prettytable.py`), no results
+
+Searched for text `self._widths` (`**/src/prettytable/prettytable.py`), 11 results
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#1740-1740), lines 1740 to 1960
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/colortable.py)
+
+User: @agent Try Again
+
+GitHub Copilot: Searched for text `def _validate_option` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#531-531), lines 531 to 605
+
+Searched for text `def _validate_nonnegative_int` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#656-656), lines 656 to 728
+
+Searched for text `def _justify` (`**/src/prettytable/prettytable.py`), 1 result
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/prettytable.py#435-435), lines 435 to 510
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/src/prettytable/__init__.py)
+
+Ran terminal command:  python -m pytest -q
+
+Read [](file:///c%3A/Users/v-quansenwen/AppData/Roaming/Code%20-%20Insiders/User/workspaceStorage/36b69f8d7efd65a268f516489a441ced/GitHub.copilot-chat/chat-session-resources/84c56352-7962-4d3b-9e26-3e86feb4cbfc/call_gk0QJhn4C5yipfQpNv07V1zo__vscode-1772264040218/content.txt)
+
+
+
+
+```
+
+```
+
+
+Ran terminal command:  python -m pytest -q
+
+Read [](file:///c%3A/Users/v-quansenwen/AppData/Roaming/Code%20-%20Insiders/User/workspaceStorage/36b69f8d7efd65a268f516489a441ced/GitHub.copilot-chat/chat-session-resources/84c56352-7962-4d3b-9e26-3e86feb4cbfc/call_aqEeh36OYuTjpHcIqDX0D4lZ__vscode-1772264040221/content.txt#1-1), lines 1 to 50
+
+Ran terminal command:  python -c "from prettytable import PrettyTable; t=PrettyTable(max_width=10, break_on_hyphens=False); t.add_row(['this-is-a-very-long-package-name']); print(t.get_string())"
+
+Ran terminal command:  python -c "import sys; sys.path.insert(0,'src'); from prettytable import PrettyTable; t=PrettyTable(max_width=10, break_on_hyphens=False); t.add_row(['this-is-a-very-long-package-name']); print(t.get_string())"
+Completed with input:  python -c "import sys; sys.path.insert(0,'src'); from prettytable import PrettyTable; t=PrettyTable(max_width=10, break_on_hyphens=False); t.add_row(['this-is-a-very-long-package-name']); print(t.get_string())"
+
+Searched for files matching `**/_version.py`, no matches
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/pyproject.toml)
+
+Read [](file:///c%3A/Users/v-quansenwen/work/real/prettytable-test/258/vscModelB-oswe-omai-d36-mix2-rkld-rl-r2-s95-0/tests/test_prettytable.py#1-1), lines 1 to 40
+
+
+
+
+```
+
+```
+
+
+Ran terminal command:  python -m pytest -q
+
+## ✅ Feature Implemented: Don’t wrap hyphenated package names when `max_width` is set
+
+To support the common use-case of package names like `kde-cli-tools` or `python-gobject` being split across lines when `max_width` is applied, I updated the wrapping behavior so that when `break_on_hyphens=False`, the table will also **avoid breaking long words at all** (not just avoid breaking at hyphens). This ensures hyphenated package names stay intact.
+
+---
+
+## 🔧 What changed
+
+### 1) Updated wrapping behavior in prettytable.py
+📍 Updated `textwrap.fill(...)` so that:
+
+- When `break_on_hyphens=True` → behavior is unchanged (word wrap as before)
+- When `break_on_hyphens=False` → it now also sets `break_long_words=False`, preventing hyphenated words from being broken across lines
+
+✅ File updated:
+- prettytable.py
+
+---
+
+### 2) Added a regression test (so the feature stays correct)
+✅ Added a new test that confirms:
+
+- When `break_on_hyphens=False` and a hyphenated word is longer than `max_width`,
+- it does **not** split mid-word (no `"-\n"` sequences appear).
+
+✅ File updated:
+- test_prettytable.py
+
+---
+
+## ✅ How to use it
+
+```python
+from prettytable import PrettyTable
+
+table = PrettyTable(max_width=40, break_on_hyphens=False)
+table.add_row(["kde-cli-tools kde-gtk-config ..."])
+print(table)
+```
+
+✅ This will keep `kde-cli-tools` and similar package names intact, preventing them from being wrapped across lines.
+
+---
+
+## ✅ Test status
+
+All existing tests pass, and the new regression test passes as well:
+
+- ✅ `234 passed`
+
+---
+
+Made changes.

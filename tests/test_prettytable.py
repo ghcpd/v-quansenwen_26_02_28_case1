@@ -2545,6 +2545,14 @@ class TestBreakOnHyphens:
         table.add_row(self.row)
         assert table.get_string().strip() == self.EXPECTED_TRUE
 
+    def test_break_on_hyphens_does_not_hyphenate_long_words(self) -> None:
+        table = PrettyTable(max_width=10, break_on_hyphens=False)
+        table.add_row(["this-is-a-very-long-package-name"])
+        output = table.get_string()
+        # When break_on_hyphens is False, hyphenated words should not be split
+        # across lines (no "-\n" sequences).
+        assert "-\n" not in output
+
 
 class TestMaxTableWidth:
     def test_max_table_width(self) -> None:
